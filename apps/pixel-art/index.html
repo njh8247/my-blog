@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>픽셀 아트 에디터</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="app-header">
+    <h1 class="title">픽셀 아트 에디터</h1>
+    <p class="hint">칸을 클릭하거나 드래그해서 16x16 픽셀 아트를 그려보세요.</p>
+  </header>
+
+  <section class="toolbar" aria-label="도구 모음">
+    <div class="palette" id="palette" role="group" aria-label="색상 팔레트"></div>
+
+    <div class="tool-group">
+      <label class="color-picker-label" for="customColor" title="커스텀 색상 선택">
+        <input type="color" id="customColor" value="#000000" aria-label="커스텀 색상 선택">
+      </label>
+      <button type="button" class="tool-btn" id="eraserBtn" aria-pressed="false" title="지우개">
+        <span aria-hidden="true">🧽</span>
+        <span class="tool-btn-label">지우개</span>
+      </button>
+      <button type="button" class="tool-btn" id="clearBtn" title="전체 지우기">
+        <span aria-hidden="true">🗑️</span>
+        <span class="tool-btn-label">전체 지우기</span>
+      </button>
+    </div>
+  </section>
+
+  <div class="grid-wrap">
+    <div class="grid" id="grid" role="grid" aria-label="16x16 픽셀 격자"></div>
+  </div>
+
+  <button type="button" class="btn btn-save" id="saveBtn">PNG로 저장</button>
+</div>
+
+<script src="editor.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+:root {
+  --bg: #faf8ef;
+  --text: #2b2b2b;
+  --title-color: #2b2b2b;
+  --panel-bg: #eee9df;
+  --border-color: #cfc8ba;
+  --btn-bg: #8f7a66;
+  --btn-text: #f9f6f2;
+  --btn-selected-ring: #2b2b2b;
+  --grid-border: #b9b2a4;
+  --checker-a: #eeeeee;
+  --checker-b: #dddddd;
+  --save-bg: #4c9a63;
+  --save-text: #f9f6f2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1f1f24;
+    --text: #e5e1d8;
+    --title-color: #efece5;
+    --panel-bg: #2c2b30;
+    --border-color: #454249;
+    --btn-bg: #6b5c4d;
+    --btn-text: #f4f1ea;
+    --btn-selected-ring: #f4f1ea;
+    --grid-border: #4a4750;
+    --checker-a: #333338;
+    --checker-b: #29292d;
+    --save-bg: #3f8f57;
+    --save-text: #f4f1ea;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 24px 12px 40px;
+}
+
+.app {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.app-header {
+  width: 100%;
+  text-align: center;
+}
+
+.title {
+  margin: 0 0 6px;
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--title-color);
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.toolbar {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.swatch {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 6px;
+  border: 2px solid var(--border-color);
+  cursor: pointer;
+  padding: 0;
+}
+
+.swatch.selected {
+  outline: 3px solid var(--btn-selected-ring);
+  outline-offset: 2px;
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.color-picker-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#customColor {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--border-color);
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tool-btn[aria-pressed="true"] {
+  outline: 3px solid var(--btn-selected-ring);
+  outline-offset: 2px;
+}
+
+.tool-btn:active,
+.btn:active {
+  filter: brightness(0.92);
+}
+
+.grid-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.grid {
+  width: min(90vw, 480px);
+  height: min(90vw, 480px);
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  grid-template-rows: repeat(16, 1fr);
+  border: 1px solid var(--grid-border);
+  background: var(--grid-border);
+  gap: 1px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: crosshair;
+}
+
+.grid.tool-erase {
+  cursor: cell;
+}
+
+.cell {
+  background-color: var(--checker-a);
+  background-image:
+    linear-gradient(45deg, var(--checker-b) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--checker-b) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--checker-b) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--checker-b) 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0px;
+}
+
+.cell.painted {
+  background-image: none;
+}
+
+.btn {
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.btn-save {
+  width: 100%;
+  min-height: 48px;
+  font-size: 1rem;
+  background: var(--save-bg);
+  color: var(--save-text);
+  border-radius: 8px;
+}
+
+@media (max-width: 420px) {
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .toolbar {
+    padding: 10px;
+  }
+
+  .swatch {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+  }
+}

@@ -263,7 +263,7 @@ ${post.contentHtml}
   const appCards = APPS.map(app => `
 <a class="app-card" href="apps/${app.slug}/index.html">
   <div class="app-preview">
-    <iframe src="apps/${app.slug}/index.html" tabindex="-1" loading="lazy" title="${escapeHtml(app.title)} 미리보기"></iframe>
+    <iframe src="apps/${app.slug}/index.html" tabindex="-1" loading="lazy" scrolling="no" title="${escapeHtml(app.title)} 미리보기"></iframe>
   </div>
   <div class="app-card-body">
     <h3 class="app-card-title">${escapeHtml(app.title)}</h3>

@@ -31,6 +31,8 @@
 - `public/`: 빌드 결과물(배포 대상). 소스가 아니므로 직접 수정하지 말고 `posts/`나 `assets/`를 고친 뒤 `npm run build`로 재생성할 것.
 - 글을 추가/수정할 때마다 `node build.js` (또는 `npm run build`)를 실행해야 `public/`에 반영됨.
 - `serve.js`: 의존성 없는 로컬 미리보기 서버(`npm run serve`, 기본 포트 5173). `public/`을 정적으로 서빙하며, 배포에는 사용하지 않음(배포는 `public/`을 아무 정적 호스팅에 올리면 됨).
+- 모든 내부 링크(`assets/`, `posts/*.html`)는 **상대 경로**로 생성한다. GitHub Pages 같은 서브패스 배포(`https://사용자명.github.io/저장소명/`)에서도 깨지지 않아야 하기 때문에 절대 경로(`/assets/...`)는 사용하지 않는다.
+- 배포는 `.github/workflows/deploy.yml`(GitHub Actions)이 `master` 브랜치 push마다 `node build.js`를 실행해 `public/`을 GitHub Pages로 자동 배포한다.
 
 ## 작업 시 참고
 

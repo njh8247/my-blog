@@ -144,7 +144,10 @@ function formatDate(dateStr) {
 }
 
 // ---------- HTML 레이아웃 ----------
-function layout({ title, description, bodyClass, content }) {
+// base: 이 페이지에서 public/ 루트까지의 상대 경로 ('' 또는 '../').
+// GitHub Pages 같은 서브패스 배포에서도 깨지지 않도록 절대 경로 대신 상대 경로를 사용한다.
+function layout({ title, description, bodyClass, content, base = '' }) {
+  const home = `${base}index.html`;
   return `<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -152,7 +155,7 @@ function layout({ title, description, bodyClass, content }) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${escapeHtml(title)}</title>
 ${description ? `<meta name="description" content="${escapeHtml(description)}">` : ''}
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="${base}assets/css/style.css">
 <script>
 (function () {
   var saved = localStorage.getItem('theme');
@@ -164,7 +167,7 @@ ${description ? `<meta name="description" content="${escapeHtml(description)}">`
 <body class="${bodyClass || ''}">
 <header class="site-header">
   <div class="wrap">
-    <a class="site-title" href="/">${escapeHtml(SITE_TITLE)}</a>
+    <a class="site-title" href="${home}">${escapeHtml(SITE_TITLE)}</a>
     <button id="theme-toggle" class="theme-toggle" type="button" aria-label="다크 모드 전환">
       <span class="icon-sun">☀️</span>
       <span class="icon-moon">🌙</span>
@@ -179,7 +182,7 @@ ${content}
     <p>&copy; ${new Date().getFullYear()} ${escapeHtml(SITE_TITLE)}</p>
   </div>
 </footer>
-<script src="/assets/js/theme.js"></script>
+<script src="${base}assets/js/theme.js"></script>
 </body>
 </html>
 `;
@@ -218,12 +221,13 @@ function build() {
 ${post.contentHtml}
   </div>
 </article>
-<p><a class="back-link" href="/">← 목록으로</a></p>`;
+<p><a class="back-link" href="../index.html">← 목록으로</a></p>`;
     const html = layout({
       title: `${post.title} · ${SITE_TITLE}`,
       description: post.description,
       bodyClass: 'page-post',
       content,
+      base: '../',
     });
     writeFileSync(join(OUT_DIR, 'posts', `${post.slug}.html`), html, 'utf-8');
   }
@@ -231,7 +235,7 @@ ${post.contentHtml}
   // 목록 페이지
   const listItems = posts.map(post => `
 <li class="post-item">
-  <a class="post-item-title" href="/posts/${post.slug}.html">${escapeHtml(post.title)}</a>
+  <a class="post-item-title" href="posts/${post.slug}.html">${escapeHtml(post.title)}</a>
   ${post.date ? `<p class="post-meta">${formatDate(post.date)}</p>` : ''}
   ${post.description ? `<p class="post-excerpt">${escapeHtml(post.description)}</p>` : ''}
 </li>`).join('\n');

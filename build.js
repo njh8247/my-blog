@@ -7,8 +7,19 @@ import { fileURLToPath } from 'node:url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const POSTS_DIR = join(__dirname, 'posts');
 const ASSETS_DIR = join(__dirname, 'assets');
+const APPS_DIR = join(__dirname, 'apps');
 const OUT_DIR = join(__dirname, 'public');
 const SITE_TITLE = 'My Blog';
+
+// 메인 페이지에 카드로 소개할 미니 웹앱 목록.
+// slug는 apps/{slug}/ 폴더명과 일치해야 한다.
+const APPS = [
+  {
+    slug: '2048',
+    title: '2048',
+    description: '방향키(모바일은 스와이프)로 숫자 타일을 밀어서 합치는 퍼즐 게임. 점수판 포함.',
+  },
+];
 
 // ---------- 프론트매터 파싱 ----------
 function parseFrontmatter(raw) {
@@ -195,6 +206,14 @@ function build() {
   mkdirSync(join(OUT_DIR, 'posts'), { recursive: true });
   cpSync(ASSETS_DIR, join(OUT_DIR, 'assets'), { recursive: true });
 
+  // 미니 웹앱들을 public/apps/로 복사 (계획/리뷰 문서(.md)는 배포에서 제외).
+  if (existsSync(APPS_DIR)) {
+    cpSync(APPS_DIR, join(OUT_DIR, 'apps'), {
+      recursive: true,
+      filter: (src) => !src.toLowerCase().endsWith('.md'),
+    });
+  }
+
   const files = existsSync(POSTS_DIR) ? readdirSync(POSTS_DIR).filter(f => f.endsWith('.md')) : [];
 
   const posts = files.map(file => {
@@ -240,7 +259,26 @@ ${post.contentHtml}
   ${post.description ? `<p class="post-excerpt">${escapeHtml(post.description)}</p>` : ''}
 </li>`).join('\n');
 
+  // 웹앱 카드 섹션
+  const appCards = APPS.map(app => `
+<a class="app-card" href="apps/${app.slug}/index.html">
+  <div class="app-preview">
+    <iframe src="apps/${app.slug}/index.html" tabindex="-1" loading="lazy" title="${escapeHtml(app.title)} 미리보기"></iframe>
+  </div>
+  <div class="app-card-body">
+    <h3 class="app-card-title">${escapeHtml(app.title)}</h3>
+    <p class="app-card-desc">${escapeHtml(app.description)}</p>
+  </div>
+</a>`).join('\n');
+
+  const appsSection = APPS.length ? `
+<h1 class="page-title">웹앱</h1>
+<div class="app-grid">
+${appCards}
+</div>` : '';
+
   const indexContent = `
+${appsSection}
 <h1 class="page-title">글 목록</h1>
 <ul class="post-list">
 ${listItems || '<li>아직 작성된 글이 없습니다.</li>'}

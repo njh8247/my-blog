@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>2048</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1 class="title">2048</h1>
+      <div class="scoreboard">
+        <div class="score-box">
+          <span class="score-label">SCORE</span>
+          <span class="score-value" id="score">0</span>
+        </div>
+        <div class="score-box">
+          <span class="score-label">BEST</span>
+          <span class="score-value" id="best">0</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="controls-row">
+      <p class="hint">방향키 또는 스와이프로 타일을 밀어 합치세요. 2048을 만들면 승리!</p>
+      <button id="new-game-btn" class="btn" type="button">새 게임</button>
+    </div>
+
+    <main class="board-wrap">
+      <div id="board" class="board" aria-label="2048 게임 보드">
+        <div class="grid-bg" id="grid-bg"></div>
+        <div class="tiles" id="tiles"></div>
+
+        <div id="overlay" class="overlay hidden">
+          <p id="overlay-message" class="overlay-message"></p>
+          <div class="overlay-actions">
+            <button id="overlay-continue-btn" class="btn hidden" type="button">계속하기</button>
+            <button id="overlay-btn" class="btn" type="button">다시 시작</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <p class="hint keyboard-hint">데스크톱: 방향키(↑↓←→) &nbsp;|&nbsp; 모바일: 화면을 스와이프</p>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
